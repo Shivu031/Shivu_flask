@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  flask:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - db-data:/app
+    depends_on:
+      - rabbitmq
+
+  worker:
+    build: .
+    command: python worker.py
+    volumes:
+      - db-data:/app
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  db-data:
